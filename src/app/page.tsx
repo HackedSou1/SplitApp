@@ -11,6 +11,7 @@ import {
   Mic,
   Trophy,
   User,
+  Users,
   Vote,
 } from "lucide-react"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
@@ -29,6 +30,7 @@ import { HomeView } from "@/components/app/home-view"
 import { MeetingView } from "@/components/app/meeting-view"
 import { HistoryView } from "@/components/app/history-view"
 import { VotingView } from "@/components/app/voting-view"
+import { TeamView } from "@/components/app/team-view"
 import { AdminView } from "@/components/app/admin-view"
 import { ChangePasswordDialog } from "@/components/app/change-password-dialog"
 
@@ -37,6 +39,7 @@ const NAV: { key: View; label: string; icon: React.ReactNode; adminOnly?: boolea
   { key: "meeting", label: "Next Meeting", icon: <CalendarClock className="size-4" /> },
   { key: "history", label: "History", icon: <History className="size-4" /> },
   { key: "voting", label: "Voting", icon: <Vote className="size-4" /> },
+  { key: "team", label: "Team Intro", icon: <Users className="size-4" /> },
   { key: "admin", label: "Admin", icon: <User className="size-4" />, adminOnly: true },
 ]
 
@@ -223,6 +226,7 @@ export default function Page() {
             {activeView === "meeting" && <MeetingView data={data} refresh={refresh} />}
             {activeView === "history" && <HistoryView data={data} />}
             {activeView === "voting" && <VotingView data={data} refresh={refresh} />}
+            {activeView === "team" && <TeamView data={data} refresh={refresh} />}
             {activeView === "admin" && <AdminView data={data} refresh={refresh} />}
           </motion.div>
         </AnimatePresence>
@@ -252,7 +256,7 @@ export default function Page() {
               aria-current={activeView === n.key ? "page" : undefined}
             >
               {n.icon}
-              {n.label === "Next Meeting" ? "Meeting" : n.label}
+              {n.label === "Next Meeting" ? "Meeting" : n.label === "Team Intro" ? "Team" : n.label}
               {n.key === "voting" && votingOpen && (
                 <span className="absolute right-1/2 top-1.5 translate-x-4">
                   <span className="relative flex size-2">

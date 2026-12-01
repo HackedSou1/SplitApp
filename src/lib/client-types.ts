@@ -31,6 +31,7 @@ export type AppMeeting = {
   status: "scheduled" | "completed" | "closed"
   attendances: { userId: string; status: string }[]
   roles: { id: string; userId: string; role: string; slot: number }[]
+  intros: { userId: string; text: string; updatedAt: string }[]
   voteCounts: Record<string, Record<string, number>>
   voterCount: number
   /** true when voting is open and results are hidden from this (non-admin) user */
@@ -54,4 +55,4 @@ export type AppData = {
   meetings: AppMeeting[]
 }
 
-export type View = "home" | "meeting" | "history" | "voting" | "admin"
+export type View = "home" | "meeting" | "history" | "voting" | "team" | "admin"

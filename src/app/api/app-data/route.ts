@@ -32,6 +32,7 @@ export async function GET() {
         take: 100,
         include: {
           attendances: { select: { userId: true, status: true } },
+          intros: { select: { userId: true, text: true, updatedAt: true } },
           roles: { select: { id: true, userId: true, role: true, slot: true }, orderBy: [{ role: "asc" }, { slot: "asc" }] },
         },
       }),
@@ -91,6 +92,7 @@ export async function GET() {
         status: m.status,
         attendances: m.attendances.map((a) => ({ userId: a.userId, status: a.status })),
         roles: m.roles,
+        intros: m.intros.map((i) => ({ userId: i.userId, text: i.text, updatedAt: i.updatedAt.toISOString() })),
         voteCounts,
         voterCount: voters.size,
         resultsHidden,
