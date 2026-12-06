@@ -37,14 +37,18 @@ export const ROLES: RoleDef[] = [
 
 export const ROLE_KEYS = ROLES.map((r) => r.key)
 
-/** Roles that count as "functionary" for the Best Role Player award */
-export const FUNCTIONARY_ROLES = ["saa", "presiding_officer", "toastmaster", "general_evaluator", "topicsmaster", "timer", "ah_counter", "grammarian", "active_listener"]
+/** Roles that count for the Best Role Player award (TAG team has its own award) */
+export const FUNCTIONARY_ROLES = ["saa", "presiding_officer", "toastmaster", "general_evaluator", "topicsmaster"]
+
+/** Roles that count for the Best TAG Team Member award */
+export const TAG_TEAM_ROLES = ["timer", "ah_counter", "grammarian", "active_listener"]
 
 export const VOTE_CATEGORIES: { key: string; label: string; description: string; roles: string[] | null }[] = [
   { key: "best_speaker", label: "Best Speaker", description: "Who delivered the best prepared speech?", roles: ["speaker", "backup_speaker"] },
   { key: "best_evaluator", label: "Best Evaluator", description: "Who gave the most helpful evaluation?", roles: ["evaluator"] },
   { key: "best_table_topics", label: "Best Table Topics Speaker", description: "Who shone in the impromptu speaking segment?", roles: null },
-  { key: "best_role_player", label: "Best Role Player", description: "Who played a functionary role (TMoD, GE, TTM, TAG team, SAA…) best?", roles: FUNCTIONARY_ROLES },
+  { key: "best_role_player", label: "Best Role Player", description: "Who played a role (SAA, PO, TMoD, GE, TTM) best?", roles: FUNCTIONARY_ROLES },
+  { key: "best_tag_team", label: "Best TAG Team Member", description: "Who did best among Timer, Ah Counter, Grammarian and Active Listener?", roles: TAG_TEAM_ROLES },
 ]
 
 export const VOTE_CATEGORY_KEYS = VOTE_CATEGORIES.map((c) => c.key)
