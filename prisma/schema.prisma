@@ -17,6 +17,8 @@ model User {
   // Pathways level and project (set by the member; null until they add it)
   level     Int?
   project   Int?
+  // id of the meeting for which they last confirmed level & project as a speaker
+  levelConfirmedFor String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

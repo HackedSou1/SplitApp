@@ -11,7 +11,15 @@ export async function POST(request: Request) {
     const project = Number(body?.project)
     if (!Number.isInteger(level) || level < 1 || level > 5) throw new ApiError("Level must be between 1 and 5")
     if (!Number.isInteger(project) || project < 1 || project > 10) throw new ApiError("Project must be between 1 and 10")
-    await db.user.update({ where: { id: user.id }, data: { level, project } })
+    // When confirming for a meeting (speaker pop-up), remember which one so we don't ask again for it
+    const meetingId = body?.meetingId ? String(body.meetingId) : null
+    if (meetingId && !(await db.meeting.findUnique({ where: { id: meetingId } }))) {
+      throw new ApiError("Meeting not found", 404)
+    }
+    await db.user.update({
+      where: { id: user.id },
+      data: { level, project, ...(meetingId ? { levelConfirmedFor: meetingId } : {}) },
+    })
     return NextResponse.json({ ok: true })
   } catch (e) {
     if (e instanceof ApiError) return NextResponse.json({ error: e.message }, { status: e.status })

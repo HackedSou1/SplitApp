@@ -17,22 +17,25 @@ export function LevelProjectForm({
   initialProject,
   onSaved,
   submitLabel = "Save",
+  meetingId,
 }: {
   initialLevel: number | null
   initialProject: number | null
   onSaved: () => Promise<void> | void
   submitLabel?: string
+  /** set when confirming for a meeting: allows saving unchanged values */
+  meetingId?: string
 }) {
   const { toast } = useToast()
   const [level, setLevel] = useState(initialLevel ? String(initialLevel) : "")
   const [project, setProject] = useState(initialProject ? String(initialProject) : "")
   const [busy, setBusy] = useState(false)
-  const unchanged = Number(level) === initialLevel && Number(project) === initialProject
+  const unchanged = !meetingId && Number(level) === initialLevel && Number(project) === initialProject
 
   async function save() {
     setBusy(true)
     try {
-      await api("/api/profile", "POST", { level: Number(level), project: Number(project) })
+      await api("/api/profile", "POST", { level: Number(level), project: Number(project), meetingId })
       await onSaved()
       toast({ title: "Saved", description: `Level ${level}; Project ${project}` })
     } catch (e) {
@@ -79,29 +82,34 @@ export function LevelProjectForm({
   )
 }
 
-/** Shown on app open until the member has added their level and project. */
+/** Shown to speakers for each meeting until they confirm (or update) their level and project. */
 export function LevelProjectPrompt({
   level,
   project,
+  meetingId,
+  confirmedFor,
   refresh,
 }: {
   level: number | null
   project: number | null
+  meetingId: string
+  confirmedFor: string | null
   refresh: () => Promise<void>
 }) {
   const [dismissed, setDismissed] = useState(false)
-  const open = !(level && project) && !dismissed
+  // Ask every time a speaker slot is filled for a meeting, until they confirm for that meeting
+  const open = confirmedFor !== meetingId && !dismissed
   return (
     <Dialog open={open} onOpenChange={(o) => !o && setDismissed(true)}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Add your Level &amp; Project</DialogTitle>
+          <DialogTitle>Confirm your Level &amp; Project</DialogTitle>
           <DialogDescription>
-            You have a speaker (or backup speaker) role in the next meeting — please add your Pathways level and project. It shows next to your name in the
+            You have a speaker (or backup speaker) role in the next meeting — please confirm or update your Pathways level and project. It shows next to your name in the
             role call and Team tab. You can edit it later in the Team tab.
           </DialogDescription>
         </DialogHeader>
-        <LevelProjectForm initialLevel={level} initialProject={project} onSaved={refresh} submitLabel="Save" />
+        <LevelProjectForm initialLevel={level} initialProject={project} onSaved={refresh} submitLabel="Confirm" meetingId={meetingId} />
       </DialogContent>
     </Dialog>
   )

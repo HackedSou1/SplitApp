@@ -215,11 +215,13 @@ export default function Page() {
       </header>
 
       {nextMeeting?.roles.some((r) => SPEAKER_ROLES.includes(r.role) && r.userId === data.user.id) && (
-      <LevelProjectPrompt
-        level={data.users.find((u) => u.id === data.user.id)?.level ?? null}
-        project={data.users.find((u) => u.id === data.user.id)?.project ?? null}
-        refresh={refresh}
-      />
+        <LevelProjectPrompt
+          level={data.users.find((u) => u.id === data.user.id)?.level ?? null}
+          project={data.users.find((u) => u.id === data.user.id)?.project ?? null}
+          meetingId={nextMeeting.id}
+          confirmedFor={data.users.find((u) => u.id === data.user.id)?.levelConfirmedFor ?? null}
+          refresh={refresh}
+        />
       )}
       <ChangePasswordDialog open={pwOpen} onOpenChange={setPwOpen} />
 

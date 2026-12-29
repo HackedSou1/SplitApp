@@ -13,6 +13,7 @@ export type AppUser = {
   active: boolean
   level: number | null
   project: number | null
+  levelConfirmedFor: string | null
   roleCounts: Record<string, number>
   totalRoles: number
   meetingsAttended: number
