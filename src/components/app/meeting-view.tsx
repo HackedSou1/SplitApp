@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
 import { api, fmtDate, fmtTime, relDayLabel } from "@/lib/client-utils"
-import { ROLES, ROLE_GROUPS, slotLabel, type RoleDef } from "@/lib/constants"
+import { ROLES, ROLE_GROUPS, SPEAKER_ROLES, slotLabel, type RoleDef } from "@/lib/constants"
 import { buildRoleCall } from "@/lib/role-call"
 import type { AppData, AppMeeting, AppUser } from "@/lib/client-types"
 import { MeetingStatusBadge, UserAvatar } from "@/components/app/bits"
@@ -330,7 +330,13 @@ function SlotRow({
                 {holder.name} {isMine && <span className="text-xs font-normal text-primary">(you)</span>}
               </span>
               <span className="block text-xs text-muted-foreground">
-                {(holder.roleCounts[role.key] ?? 0) === 0 ? "First time in this role" : `Played ${holder.roleCounts[role.key]}× before`}
+                {SPEAKER_ROLES.includes(role.key)
+                  ? holder.level && holder.project
+                    ? `Level ${holder.level}; Project ${holder.project}`
+                    : "Level & project not added yet"
+                  : (holder.roleCounts[role.key] ?? 0) === 0
+                    ? "First time in this role"
+                    : `Played ${holder.roleCounts[role.key]}× before`}
               </span>
             </span>
           </span>
