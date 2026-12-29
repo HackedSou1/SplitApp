@@ -11,6 +11,8 @@ export type AppUser = {
   email: string
   isAdmin: boolean
   active: boolean
+  level: number | null
+  project: number | null
   roleCounts: Record<string, number>
   totalRoles: number
   meetingsAttended: number

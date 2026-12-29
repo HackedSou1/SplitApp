@@ -1,10 +1,12 @@
+import { displayName } from "@/lib/client-utils"
 import type { AppData, AppMeeting } from "@/lib/client-types"
 
 // Builds the WhatsApp "role call" message in the club's usual format, with names filled in.
 export function buildRoleCall(meeting: AppMeeting, data: AppData): string {
   const nameOf = (role: string, slot = 1) => {
     const r = meeting.roles.find((x) => x.role === role && x.slot === slot)
-    return r ? (data.users.find((u) => u.id === r.userId)?.name ?? "") : ""
+    const u = r ? data.users.find((x) => x.id === r.userId) : undefined
+    return u ? displayName(u) : ""
   }
   const d = new Date(meeting.date)
   const date = d.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })

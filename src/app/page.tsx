@@ -30,6 +30,7 @@ import { HomeView } from "@/components/app/home-view"
 import { MeetingView } from "@/components/app/meeting-view"
 import { HistoryView } from "@/components/app/history-view"
 import { VotingView } from "@/components/app/voting-view"
+import { LevelProjectPrompt } from "@/components/app/level-project"
 import { TeamView } from "@/components/app/team-view"
 import { AdminView } from "@/components/app/admin-view"
 import { ChangePasswordDialog } from "@/components/app/change-password-dialog"
@@ -211,6 +212,11 @@ export default function Page() {
         </nav>
       </header>
 
+      <LevelProjectPrompt
+        level={data.users.find((u) => u.id === data.user.id)?.level ?? null}
+        project={data.users.find((u) => u.id === data.user.id)?.project ?? null}
+        refresh={refresh}
+      />
       <ChangePasswordDialog open={pwOpen} onOpenChange={setPwOpen} />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 md:pb-10">

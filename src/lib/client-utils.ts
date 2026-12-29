@@ -1,3 +1,8 @@
+/** "Vicky (Level 1; Project 2)" — plain name until level and project are set */
+export function displayName(u: { name: string; level?: number | null; project?: number | null }): string {
+  return u.level && u.project ? `${u.name} (Level ${u.level}; Project ${u.project})` : u.name
+}
+
 export function initials(name: string): string {
   return name
     .split(/\s+/)

@@ -8,8 +8,9 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
 import type { AppData, AppMeeting } from "@/lib/client-types"
-import { api, fmtDate } from "@/lib/client-utils"
+import { api, displayName, fmtDate } from "@/lib/client-utils"
 import { slotLabel } from "@/lib/constants"
+import { LevelProjectForm } from "@/components/app/level-project"
 import { UserAvatar } from "@/components/app/bits"
 import { nextScheduledMeeting } from "@/components/app/home-view"
 
@@ -98,6 +99,7 @@ export function TeamView({ data, refresh }: { data: AppData; refresh: () => Prom
     rolesByUser.set(r.userId, list)
   }
 
+  const me = data.users.find((u) => u.id === data.user.id)
   const myIntro = introByUser.get(data.user.id) ?? ""
   const myHasRole = rolesByUser.has(data.user.id)
 
@@ -128,6 +130,21 @@ export function TeamView({ data, refresh }: { data: AppData; refresh: () => Prom
         </div>
       )}
 
+      <Card>
+        <CardContent className="space-y-3 p-5">
+          <div>
+            <h2 className="font-semibold">Your Level &amp; Project</h2>
+            <p className="text-sm text-muted-foreground">Shown next to your name in the role call and on this page.</p>
+          </div>
+          <LevelProjectForm
+            key={`${me?.level}-${me?.project}`}
+            initialLevel={me?.level ?? null}
+            initialProject={me?.project ?? null}
+            onSaved={refresh}
+          />
+        </CardContent>
+      </Card>
+
       <IntroEditor key={myIntro} meeting={next} initial={myIntro} hasRole={myHasRole} refresh={refresh} />
 
       <div className="space-y-3">
@@ -147,7 +164,7 @@ export function TeamView({ data, refresh }: { data: AppData; refresh: () => Prom
                     <div className="flex items-center gap-3">
                       <UserAvatar user={u} className="size-10" />
                       <div className="min-w-0">
-                        <p className="truncate font-semibold">{u.name}</p>
+                        <p className="font-semibold">{displayName(u)}</p>
                         <div className="mt-1 flex flex-wrap gap-1">
                           {roles.map((r) => (
                             <Badge key={r} variant="secondary" className="font-medium">
