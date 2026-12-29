@@ -6,7 +6,7 @@ export function buildRoleCall(meeting: AppMeeting, data: AppData): string {
   const nameOf = (role: string, slot = 1) => {
     const r = meeting.roles.find((x) => x.role === role && x.slot === slot)
     const u = r ? data.users.find((x) => x.id === r.userId) : undefined
-    return u ? displayName(u) : ""
+    return u ? (role === "speaker" ? displayName(u) : u.name) : ""
   }
   const d = new Date(meeting.date)
   const date = d.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })

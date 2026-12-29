@@ -26,7 +26,7 @@ import {
 import { api, avatarClass, initials } from "@/lib/client-utils"
 import type { AppData, View } from "@/lib/client-types"
 import { LoginView } from "@/components/app/login-view"
-import { HomeView } from "@/components/app/home-view"
+import { HomeView, nextScheduledMeeting } from "@/components/app/home-view"
 import { MeetingView } from "@/components/app/meeting-view"
 import { HistoryView } from "@/components/app/history-view"
 import { VotingView } from "@/components/app/voting-view"
@@ -132,6 +132,7 @@ export default function Page() {
 
   const data = state.data
 
+  const nextMeeting = nextScheduledMeeting(data.meetings)
   const nav = NAV.filter((n) => !n.adminOnly || data.user.isAdmin)
   const votingOpen = data.meetings.some((m) => m.status === "completed")
   const activeView = view === "admin" && !data.user.isAdmin ? "home" : view
@@ -212,11 +213,13 @@ export default function Page() {
         </nav>
       </header>
 
+      {nextMeeting?.roles.some((r) => r.role === "speaker" && r.userId === data.user.id) && (
       <LevelProjectPrompt
         level={data.users.find((u) => u.id === data.user.id)?.level ?? null}
         project={data.users.find((u) => u.id === data.user.id)?.project ?? null}
         refresh={refresh}
       />
+      )}
       <ChangePasswordDialog open={pwOpen} onOpenChange={setPwOpen} />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 md:pb-10">

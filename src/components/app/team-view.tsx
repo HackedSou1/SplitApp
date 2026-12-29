@@ -100,6 +100,8 @@ export function TeamView({ data, refresh }: { data: AppData; refresh: () => Prom
   }
 
   const me = data.users.find((u) => u.id === data.user.id)
+  const speakerIds = new Set(next.roles.filter((r) => r.role === "speaker").map((r) => r.userId))
+  const iAmSpeaker = speakerIds.has(data.user.id)
   const myIntro = introByUser.get(data.user.id) ?? ""
   const myHasRole = rolesByUser.has(data.user.id)
 
@@ -130,11 +132,12 @@ export function TeamView({ data, refresh }: { data: AppData; refresh: () => Prom
         </div>
       )}
 
+      {iAmSpeaker && (
       <Card>
         <CardContent className="space-y-3 p-5">
           <div>
             <h2 className="font-semibold">Your Level &amp; Project</h2>
-            <p className="text-sm text-muted-foreground">Shown next to your name in the role call and on this page.</p>
+            <p className="text-sm text-muted-foreground">You are a speaker — shown next to your name in the role call and on this page.</p>
           </div>
           <LevelProjectForm
             key={`${me?.level}-${me?.project}`}
@@ -144,6 +147,7 @@ export function TeamView({ data, refresh }: { data: AppData; refresh: () => Prom
           />
         </CardContent>
       </Card>
+      )}
 
       <IntroEditor key={myIntro} meeting={next} initial={myIntro} hasRole={myHasRole} refresh={refresh} />
 
@@ -164,7 +168,7 @@ export function TeamView({ data, refresh }: { data: AppData; refresh: () => Prom
                     <div className="flex items-center gap-3">
                       <UserAvatar user={u} className="size-10" />
                       <div className="min-w-0">
-                        <p className="font-semibold">{displayName(u)}</p>
+                        <p className="font-semibold">{speakerIds.has(u.id) ? displayName(u) : u.name}</p>
                         <div className="mt-1 flex flex-wrap gap-1">
                           {roles.map((r) => (
                             <Badge key={r} variant="secondary" className="font-medium">
