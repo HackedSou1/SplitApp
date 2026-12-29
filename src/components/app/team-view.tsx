@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
 import type { AppData, AppMeeting } from "@/lib/client-types"
 import { api, displayName, fmtDate } from "@/lib/client-utils"
-import { slotLabel } from "@/lib/constants"
+import { SPEAKER_ROLES, slotLabel } from "@/lib/constants"
 import { LevelProjectForm } from "@/components/app/level-project"
 import { UserAvatar } from "@/components/app/bits"
 import { nextScheduledMeeting } from "@/components/app/home-view"
@@ -100,7 +100,7 @@ export function TeamView({ data, refresh }: { data: AppData; refresh: () => Prom
   }
 
   const me = data.users.find((u) => u.id === data.user.id)
-  const speakerIds = new Set(next.roles.filter((r) => r.role === "speaker").map((r) => r.userId))
+  const speakerIds = new Set(next.roles.filter((r) => SPEAKER_ROLES.includes(r.role)).map((r) => r.userId))
   const iAmSpeaker = speakerIds.has(data.user.id)
   const myIntro = introByUser.get(data.user.id) ?? ""
   const myHasRole = rolesByUser.has(data.user.id)
@@ -137,7 +137,7 @@ export function TeamView({ data, refresh }: { data: AppData; refresh: () => Prom
         <CardContent className="space-y-3 p-5">
           <div>
             <h2 className="font-semibold">Your Level &amp; Project</h2>
-            <p className="text-sm text-muted-foreground">You are a speaker — shown next to your name in the role call and on this page.</p>
+            <p className="text-sm text-muted-foreground">You have a speaker role — shown next to your name in the role call and on this page.</p>
           </div>
           <LevelProjectForm
             key={`${me?.level}-${me?.project}`}

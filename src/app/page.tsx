@@ -24,6 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { api, avatarClass, initials } from "@/lib/client-utils"
+import { SPEAKER_ROLES } from "@/lib/constants"
 import type { AppData, View } from "@/lib/client-types"
 import { LoginView } from "@/components/app/login-view"
 import { HomeView, nextScheduledMeeting } from "@/components/app/home-view"
@@ -213,7 +214,7 @@ export default function Page() {
         </nav>
       </header>
 
-      {nextMeeting?.roles.some((r) => r.role === "speaker" && r.userId === data.user.id) && (
+      {nextMeeting?.roles.some((r) => SPEAKER_ROLES.includes(r.role) && r.userId === data.user.id) && (
       <LevelProjectPrompt
         level={data.users.find((u) => u.id === data.user.id)?.level ?? null}
         project={data.users.find((u) => u.id === data.user.id)?.project ?? null}

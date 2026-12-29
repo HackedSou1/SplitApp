@@ -97,7 +97,7 @@ export function LevelProjectPrompt({
         <DialogHeader>
           <DialogTitle>Add your Level &amp; Project</DialogTitle>
           <DialogDescription>
-            You are speaking at the next meeting — please add your Pathways level and project. It shows next to your name in the
+            You have a speaker (or backup speaker) role in the next meeting — please add your Pathways level and project. It shows next to your name in the
             role call and Team tab. You can edit it later in the Team tab.
           </DialogDescription>
         </DialogHeader>

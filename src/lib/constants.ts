@@ -37,6 +37,9 @@ export const ROLES: RoleDef[] = [
 
 export const ROLE_KEYS = ROLES.map((r) => r.key)
 
+/** Roles whose holders add their Pathways level & project */
+export const SPEAKER_ROLES = ["speaker", "backup_speaker"]
+
 /** Roles that count for the Best Role Player award (PO is not voted on; TAG team has its own award) */
 export const FUNCTIONARY_ROLES = ["saa", "toastmaster", "general_evaluator", "topicsmaster"]
 
